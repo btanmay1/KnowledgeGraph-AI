@@ -1,0 +1,27 @@
+{
+  "name": "graph-rag-platform",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@10.28.0",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "dev": "pnpm --parallel --filter ./apps/api --filter ./apps/worker --filter ./apps/web dev",
+    "dev:processor": "cd apps/processor && uv run uvicorn processor.main:app --port 8000 --reload",
+    "build": "pnpm -r --if-present build",
+    "typecheck": "pnpm -r --parallel --if-present typecheck",
+    "test": "vitest run --project unit",
+    "test:integration": "vitest run --project integration",
+    "test:processor": "cd apps/processor && uv run pytest -q",
+    "migrate": "tsx packages/database/src/migrate-cli.ts",
+    "benchmark": "tsx benchmarks/run.ts",
+    "loadtest": "tsx benchmarks/load.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "esbuild": "^0.28.2",
+    "tsx": "^4.23.16",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
+  },
+  "pnpm": { "onlyBuiltDependencies": ["esbuild", "msgpackr-extract"] }
+}

@@ -1,0 +1,30 @@
+[project]
+name = "kg-processor"
+version = "0.1.0"
+description = "Stateless AI service: parsing, extraction, planning, synthesis, embeddings"
+requires-python = ">=3.12"
+dependencies = [
+  "anthropic>=2.25",
+  "openai>=3.76",
+  "fastapi>=0.170",
+  "uvicorn>=0.58",
+  "pydantic>=2.14",
+  "pdfplumber>=0.11.11",
+  "python-docx>=1.2",
+  "beautifulsoup4>=4.15",
+  "lxml>=6.2",
+  "onnxruntime>=1.23",
+  "tokenizers>=0.21,<1",
+  "numpy>=2.2",
+  "httpx>=0.29",
+]
+
+[dependency-groups]
+dev = ["pytest>=9.2", "reportlab>=5.2"]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

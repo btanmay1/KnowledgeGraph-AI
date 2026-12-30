@@ -1,0 +1,17 @@
+{
+  "name": "@kg/graph-engine",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p ."
+  },
+  "dependencies": {
+    "@kg/shared": "workspace:*",
+    "@kg/database": "workspace:*",
+    "neo4j-driver": "^6.3.2"
+  }
+}
