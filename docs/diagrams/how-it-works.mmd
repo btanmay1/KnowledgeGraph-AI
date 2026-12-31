@@ -1,0 +1,10 @@
+flowchart LR
+    D[PDF, Word, web,<br/>CSV, Markdown] --> X[Extract entities<br/>and relationships]
+    X --> R[Merge duplicates]
+    R --> G[(Neo4j graph)]
+    X --> V[(Vector and<br/>keyword index)]
+    Q([Question]) --> S[Hybrid search]
+    G --> S
+    V --> S
+    S --> W[Walk the graph<br/>step by step]
+    W --> A([Answer with<br/>citations])

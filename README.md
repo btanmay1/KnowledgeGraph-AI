@@ -8,34 +8,13 @@
 
 > **Question:** *Which company acquired the parent company of the manufacturer supplying components to Teledon Aerospace?*
 
-```mermaid
-flowchart LR
-    T([Teledon Aerospace])
-    C([Corvane Components])
-    M([Meridian Systems])
-    H([Halden Group])
-    C -->|"supplies [1]"| T
-    M -->|"owns [2]"| C
-    H -->|"acquired [3]"| M
-    style H fill:#16a34a,color:#fff,stroke:#15803d
-```
+<p align="center"><img src="docs/diagrams/see-it-in-one-example.png" alt="See it in one example: Teledon Aerospace, Corvane Components, Meridian Systems, Halden Group, 1, 2, 3" width="784"></p>
 
 > **Answer:** Halden Group. Each arrow is a fact from a different passage, and each number points to the exact source text.
 
 ## How it works
 
-```mermaid
-flowchart LR
-    D[PDF, Word, web,<br/>CSV, Markdown] --> X[Extract entities<br/>and relationships]
-    X --> R[Merge duplicates]
-    R --> G[(Neo4j graph)]
-    X --> V[(Vector and<br/>keyword index)]
-    Q([Question]) --> S[Hybrid search]
-    G --> S
-    V --> S
-    S --> W[Walk the graph<br/>step by step]
-    W --> A([Answer with<br/>citations])
-```
+<p align="center"><img src="docs/diagrams/how-it-works.png" alt="How it works: PDF, Word, web, CSV, Markdown, Extract entities and relationships, Merge duplicates, Neo4j graph, Vector and keyword index, Question, Hybrid search, Walk the graph step by step, Answer with citations" width="784"></p>
 
 The path is found by code that walks the graph, not guessed by a language model. If a link is missing, the answer says which one.
 
