@@ -1,0 +1,33 @@
+{
+  "name": "@kg/api",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/main.ts",
+    "start": "node dist/main.js",
+    "typecheck": "tsc -p ."
+  },
+  "dependencies": {
+    "@fastify/cookie": "^11.1.6",
+    "@fastify/helmet": "^13.2.1",
+    "@fastify/multipart": "^10.1.10",
+    "@fastify/rate-limit": "^11.3.1",
+    "@fastify/swagger": "^9.10.0",
+    "@fastify/swagger-ui": "^6.1.5",
+    "@fastify/websocket": "^11.3.8",
+    "@kg/ai-client": "workspace:*",
+    "@kg/database": "workspace:*",
+    "@kg/document-parser": "workspace:*",
+    "@kg/graph-engine": "workspace:*",
+    "@kg/observability": "workspace:*",
+    "@kg/queue": "workspace:*",
+    "@kg/reasoning-engine": "workspace:*",
+    "@kg/retrieval-engine": "workspace:*",
+    "@kg/shared": "workspace:*",
+    "fastify": "^5.12.10",
+    "fastify-type-provider-zod": "^7.0.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": { "@types/ws": "^8.18.1" }
+}
